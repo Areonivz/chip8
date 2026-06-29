@@ -191,6 +191,18 @@ void chip8ExecuteOpCode(chip8* chip8, short opcode){
             }
         }  
         break;
+    case 0x9:
+        if (chip8->registers[X] != chip8->registers[Y])
+        {
+            chip8->program_counter += 2;
+        }
+        break;
+    case 0xA:
+        chip8->index_register = NNN;
+        break;
+    case 0xB:
+        chip8->program_counter = NNN + chip8->registers[0];
+        break;
     default:
         break;
     }
